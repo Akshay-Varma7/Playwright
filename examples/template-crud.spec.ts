@@ -1,3 +1,16 @@
+/**
+ * Migrated from `template.txt` (real-world draft spec for reference only).
+ *
+ * Patterns demonstrated:
+ * - `test.describe()` + `test.beforeEach()` + `test.step()`
+ * - User-facing locators: `getByRole`, `getByLabel`, `getByText`, `getByTestId`, `getByPlaceholder`
+ * - Regex assertions: `getByText(/already exists|duplicate/i)`
+ *
+ * Refactor opportunities to keep in mind for revision:
+ * - Replace hardcoded login URL / credentials with env vars + `storageState` (see topic 01)
+ * - Replace fragile CSS/nth-child selectors (`div:nth-child(...)`, `.dataCard > div > button`) with roles/labels/test IDs
+ * - Deduplicate the repeated "open blank template modal" setup across tests
+ */
 import { test, expect } from '@playwright/test';
 
 const logIn = async (page) => {
